@@ -1,11 +1,22 @@
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const escapeHtml = (value: unknown) =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 
 export async function POST(request: Request) {
   try {
-    const { name, email, phone, message, service } = await request.json();
+    const body = await request.json();
+    const name = escapeHtml(body.name);
+    const email = escapeHtml(body.email);
+    const phone = escapeHtml(body.phone);
+    const message = escapeHtml(body.message);
+    const service = escapeHtml(body.service);
 
     // Validación básica
     if (!name || !email || !message) {
@@ -15,10 +26,12 @@ export async function POST(request: Request) {
       );
     }
 
+    // Created per request so builds don't require RESEND_API_KEY.
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const data = await resend.emails.send({
       from: 'Portfolio Contact <onboarding@resend.dev>', // Email verificado de Resend
       to: ['josuecovarrubias8@gmail.com'], // Tu email
-      replyTo: email, // Email del cliente para que puedas responder
+      replyTo: String(body.email), // Email del cliente para que puedas responder
       subject: `Nueva Consulta de Portfolio: ${service || 'Consulta General'}`,
       html: `
         <!DOCTYPE html>
