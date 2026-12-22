@@ -1,37 +1,48 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter, usePathname } from '@/i18n/routing';
+import { useLocale } from 'next-intl';
+import { useRouter } from '@/i18n/routing';
 import { m, AnimatePresence } from 'framer-motion';
 import { Globe } from 'lucide-react';
+import { getRememberedLocale, rememberLocale, type AppLocale } from '@/lib/locale-choice';
 
 export default function LanguageModal() {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
-  const pathname = usePathname();
+  const currentLocale = useLocale() as AppLocale;
 
   useEffect(() => {
-    // Verificar si ya se seleccionó un idioma
-    const hasSelectedLanguage = localStorage.getItem('language-selected');
+    // A URL with a locale (/en, /es, ...) is already an explicit choice.
+    // Only the bare root, served without a redirect on a first visit, can ask.
+    if (window.location.pathname !== '/') return;
 
-    if (!hasSelectedLanguage) {
-      // Mostrar modal después de un pequeño delay
-      setTimeout(() => {
-        setIsOpen(true);
-      }, 500);
+    const remembered = getRememberedLocale();
+    if (remembered) {
+      rememberLocale(remembered);
+      router.replace('/', { locale: remembered });
+      return;
     }
-  }, []);
 
-  const selectLanguage = (locale: 'en' | 'es') => {
-    // Guardar que ya se seleccionó un idioma
-    localStorage.setItem('language-selected', 'true');
+    const timer = setTimeout(() => setIsOpen(true), 500);
+    return () => clearTimeout(timer);
+  }, [router]);
 
-    // Cerrar modal con animación
+  const selectLanguage = (locale: AppLocale) => {
+    rememberLocale(locale);
     setIsOpen(false);
-
-    // Cambiar al idioma seleccionado
-    router.replace(pathname, { locale });
+    router.replace('/', { locale });
   };
+
+  // Dismissing keeps the language currently shown, and doesn't ask again.
+  const dismiss = () => selectLanguage(currentLocale);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && dismiss();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   return (
     <AnimatePresence>
@@ -43,7 +54,7 @@ export default function LanguageModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
-            onClick={() => setIsOpen(false)}
+            onClick={dismiss}
           />
 
           {/* Modal */}
@@ -52,6 +63,9 @@ export default function LanguageModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ type: 'spring', duration: 0.5 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="language-modal-title"
             className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md"
           >
             <div className="bg-white rounded-2xl shadow-2xl p-8 mx-4">
@@ -61,7 +75,7 @@ export default function LanguageModal() {
               </div>
 
               {/* Title */}
-              <h2 className="text-2xl font-bold text-gray-900 text-center mb-2">
+              <h2 id="language-modal-title" className="text-2xl font-bold text-gray-900 text-center mb-2">
                 Choose Your Language
               </h2>
               <p className="text-gray-600 text-center mb-8">
