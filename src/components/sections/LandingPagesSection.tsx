@@ -30,6 +30,7 @@ const landingPages: LandingPage[] = [
     mobile: '/landing/keel-mobile.webp',
     builtWith: ['Lovable'],
     live: 'https://keel-crypto-risk-watch.lovable.app',
+    code: 'https://github.com/josuecova2708/keel-crypto-risk-watch',
   },
 ];
 
