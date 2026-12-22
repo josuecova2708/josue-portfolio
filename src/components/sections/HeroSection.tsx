@@ -2,10 +2,16 @@
 
 import { useTranslations } from 'next-intl';
 import { ArrowRight, Mail } from 'lucide-react';
-import { motion } from 'framer-motion';
 
 export default function HeroSection() {
   const t = useTranslations('hero');
+
+  // Real, verifiable numbers (keep in sync with the site).
+  const stats = [
+    { value: '2', label: t('stats.landing_pages') },
+    { value: '1+', label: t('stats.remote') },
+    { value: '100', label: t('stats.lighthouse') },
+  ];
 
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-gray-50 via-white to-teal-50">
@@ -19,45 +25,36 @@ export default function HeroSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
         <div className="text-center">
           {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-teal-50 border border-teal-200 rounded-full text-[#14b8a6] text-sm font-medium mb-6"
+          <div
+            className="hero-fade-up inline-flex items-center gap-2 px-4 py-2 bg-teal-50 border border-teal-200 rounded-full text-[#14b8a6] text-sm font-medium mb-6"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#14b8a6] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#14b8a6]"></span>
             </span>
-            Available for new projects
-          </motion.div>
+            {t('badge')}
+          </div>
 
           {/* Main headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight"
+          <h1
+            style={{ animationDelay: '0.1s' }}
+            className="hero-fade-up text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight"
           >
             {t('headline')}
-          </motion.h1>
+          </h1>
 
           {/* Subheadline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg sm:text-xl md:text-2xl text-gray-600 mb-10 max-w-3xl mx-auto"
+          <p
+            style={{ animationDelay: '0.2s' }}
+            className="hero-fade-up text-lg sm:text-xl md:text-2xl text-gray-600 mb-10 max-w-3xl mx-auto"
           >
             {t('subheadline')}
-          </motion.p>
+          </p>
 
           {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          <div
+            style={{ animationDelay: '0.3s' }}
+            className="hero-fade-up flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <a
               href="#contact"
@@ -68,42 +65,35 @@ export default function HeroSection() {
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </a>
             <a
-              href="#portfolio"
+              href="#landing-pages"
               className="px-8 py-4 border-2 border-[#14b8a6] text-[#14b8a6] rounded-lg font-semibold hover:bg-teal-50 transition-all duration-200 flex items-center gap-2"
             >
               {t('cta_secondary')}
             </a>
-          </motion.div>
+          </div>
 
-          {/* Stats or social proof */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto"
+          {/* Stats */}
+          <div
+            style={{ animationDelay: '0.4s' }}
+            className="hero-fade-in mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto"
           >
-            <div className="text-center">
-              <div className="text-3xl font-bold text-gray-900">1+</div>
-              <div className="text-sm text-gray-600 mt-1">Year Experience</div>
-            </div>
-            <div className="text-center border-l border-r border-gray-200">
-              <div className="text-3xl font-bold text-gray-900">6+</div>
-              <div className="text-sm text-gray-600 mt-1">Technologies</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-gray-900">100%</div>
-              <div className="text-sm text-gray-600 mt-1">Commitment</div>
-            </div>
-          </motion.div>
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className={`text-center${index === 1 ? ' border-l border-r border-gray-200' : ''}`}
+              >
+                <div className="text-3xl font-bold text-gray-900">{stat.value}</div>
+                <div className="text-sm text-gray-600 mt-1">{stat.label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.5 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+      <div
+        style={{ animationDelay: '0.5s' }}
+        className="hero-fade-in absolute bottom-8 left-1/2 transform -translate-x-1/2"
       >
         <div className="animate-bounce">
           <svg
@@ -118,7 +108,7 @@ export default function HeroSection() {
             <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
           </svg>
         </div>
-      </motion.div>
+      </div>
 
       <style jsx>{`
         @keyframes blob {

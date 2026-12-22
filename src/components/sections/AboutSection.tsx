@@ -9,26 +9,10 @@ export default function AboutSection() {
   const t = useTranslations('about');
 
   const highlights = [
-    {
-      icon: GraduationCap,
-      title: 'Education',
-      description: 'Systems Engineering - Final Semester',
-    },
-    {
-      icon: Briefcase,
-      title: 'Experience',
-      description: '1+ Year Remote Development',
-    },
-    {
-      icon: MapPin,
-      title: 'Location',
-      description: 'Bolivia - Available Worldwide',
-    },
-    {
-      icon: Code2,
-      title: 'Specialization',
-      description: 'React/Next.js Ecosystem',
-    },
+    { icon: GraduationCap, key: 'education' },
+    { icon: Briefcase, key: 'experience' },
+    { icon: MapPin, key: 'location' },
+    { icon: Code2, key: 'specialization' },
   ];
 
   return (
@@ -50,12 +34,11 @@ export default function AboutSection() {
               {/* Profile Image */}
               <div className="relative rounded-2xl overflow-hidden h-full shadow-2xl">
                 <Image
-                  src="/PerfilpaTo.jpg"
-                  alt="Josue Covarrubias - Full Stack Developer"
+                  src="/profile.webp"
+                  alt={t('image_alt')}
                   fill
                   className="object-cover"
-                  priority
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  sizes="(max-width: 512px) 100vw, 448px"
                 />
               </div>
             </div>
@@ -89,7 +72,7 @@ export default function AboutSection() {
             <div className="grid grid-cols-2 gap-4 mb-8">
               {highlights.map((item, index) => (
                 <m.div
-                  key={index}
+                  key={item.key}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.1 }}
@@ -101,10 +84,10 @@ export default function AboutSection() {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 text-sm">
-                      {item.title}
+                      {t(`highlights.${item.key}.title`)}
                     </h3>
                     <p className="text-gray-600 text-xs mt-1">
-                      {item.description}
+                      {t(`highlights.${item.key}.description`)}
                     </p>
                   </div>
                 </m.div>

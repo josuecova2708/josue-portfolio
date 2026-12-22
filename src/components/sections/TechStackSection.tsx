@@ -84,9 +84,15 @@ export default function TechStackSection() {
                 {/* Tech Logo */}
                 <div className="flex flex-col items-center">
                   <div className="w-20 h-20 mb-4 relative">
+                    {/* Remote SVG logos: next/image adds nothing here, so lazy-load natively. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={tech.logo}
                       alt={tech.name}
+                      width={80}
+                      height={80}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-contain filter group-hover:drop-shadow-lg transition-all duration-300 group-hover:scale-110"
                     />
                   </div>

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { m, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import { ExternalLink, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 
 export default function PortfolioSection() {
@@ -15,19 +16,19 @@ export default function PortfolioSection() {
   const projects = [
     {
       id: 'proj1',
-      images: ['/proj1_1.png', '/proj1_2.png', '/proj1_3.png'],
+      images: ['/projects/proj1_1.webp', '/projects/proj1_2.webp', '/projects/proj1_3.webp'],
       tags: ['Next.js', 'NestJS', 'PostgreSQL'],
       live: 'https://efarmacia.duckdns.org/',
     },
     {
       id: 'proj2',
-      images: ['/proy2_1.png', '/proy2_2.png', '/proy2_3.png'],
+      images: ['/projects/proy2_1.webp', '/projects/proy2_2.webp', '/projects/proy2_3.webp'],
       tags: ['React', 'Node.js', 'Tailwind'],
       live: 'https://condo-smart-uagrm.duckdns.org/login',
     },
     {
       id: 'proj3',
-      images: ['/proy3_1.png', '/proy3_2.png'],
+      images: ['/projects/proy3_1.webp', '/projects/proy3_2.webp'],
       tags: ['Next.js', 'TypeScript', 'CSS'],
       live: 'https://calculadora-interes-tawny.vercel.app/',
     },
@@ -91,11 +92,22 @@ export default function PortfolioSection() {
               <div
                 className="relative h-48 bg-gray-200 overflow-hidden cursor-pointer group/image"
                 onClick={() => openLightbox(index)}
+                role="button"
+                tabIndex={0}
+                aria-label={t('view_images', { title: t(`projects.${project.id}.title`) })}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLightbox(index);
+                  }
+                }}
               >
-                <img
+                <Image
                   src={project.images[0]}
                   alt={t(`projects.${project.id}.title`)}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover/image:scale-110"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
+                  className="object-cover transition-transform duration-500 group-hover/image:scale-110"
                 />
 
                 {/* Overlay for expanding */}
@@ -115,6 +127,7 @@ export default function PortfolioSection() {
                     rel="noopener noreferrer"
                     className="pointer-events-auto w-10 h-10 bg-white rounded-lg flex items-center justify-center hover:scale-110 transition-transform shadow-md"
                     onClick={(e) => e.stopPropagation()}
+                    aria-label={t('open_live', { title: t(`projects.${project.id}.title`) })}
                   >
                     <ExternalLink className="w-5 h-5 text-gray-900" />
                   </a>
@@ -160,6 +173,7 @@ export default function PortfolioSection() {
               {/* Close Button */}
               <button
                 onClick={closeLightbox}
+                aria-label={t('close')}
                 className="absolute top-4 right-4 sm:top-6 sm:right-6 text-white/70 hover:text-white bg-black/50 hover:bg-black/80 rounded-full p-2 transition-all z-[110]"
               >
                 <X className="w-6 h-6 sm:w-8 sm:h-8" />
@@ -174,6 +188,7 @@ export default function PortfolioSection() {
                 {projects[selectedProjectIndex].images.length > 1 && (
                   <button
                     onClick={prevImage}
+                    aria-label={t('prev')}
                     className="absolute left-2 sm:-left-12 top-1/2 -translate-y-1/2 text-white/70 hover:text-white bg-black/50 hover:bg-black/80 rounded-full p-2 transition-all z-[110]"
                   >
                     <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
@@ -195,6 +210,7 @@ export default function PortfolioSection() {
                 {projects[selectedProjectIndex].images.length > 1 && (
                   <button
                     onClick={nextImage}
+                    aria-label={t('next')}
                     className="absolute right-2 sm:-right-12 top-1/2 -translate-y-1/2 text-white/70 hover:text-white bg-black/50 hover:bg-black/80 rounded-full p-2 transition-all z-[110]"
                   >
                     <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8" />

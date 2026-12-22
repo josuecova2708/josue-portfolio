@@ -60,7 +60,7 @@ export default function ContactSection() {
   const contactInfo = [
     {
       icon: Mail,
-      label: 'Email',
+      label: t('email_label'),
       value: 'josuecovarrubias8@gmail.com',
       href: 'mailto:josuecovarrubias8@gmail.com',
     },
@@ -72,8 +72,8 @@ export default function ContactSection() {
     },
     {
       icon: MapPin,
-      label: 'Location',
-      value: 'Bolivia',
+      label: t('location_label'),
+      value: t('location_value'),
       href: null,
     },
   ];
@@ -169,9 +169,9 @@ export default function ContactSection() {
                 <input
                   type="text"
                   id="name"
-                  {...register('name', { required: 'Name is required' })}
+                  {...register('name', { required: t('errors.name_required') })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14b8a6] focus:border-transparent transition-all text-gray-900"
-                  placeholder="John Doe"
+                  placeholder={t('name_placeholder')}
                 />
                 {errors.name && (
                   <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>
@@ -187,14 +187,14 @@ export default function ContactSection() {
                   type="email"
                   id="email"
                   {...register('email', {
-                    required: 'Email is required',
+                    required: t('errors.email_required'),
                     pattern: {
                       value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                      message: 'Invalid email address',
+                      message: t('errors.email_invalid'),
                     },
                   })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14b8a6] focus:border-transparent transition-all text-gray-900"
-                  placeholder="john@example.com"
+                  placeholder={t('email_placeholder')}
                 />
                 {errors.email && (
                   <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
@@ -222,7 +222,7 @@ export default function ContactSection() {
                 </label>
                 <select
                   id="service"
-                  {...register('service', { required: 'Please select a service' })}
+                  {...register('service', { required: t('errors.service_required') })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14b8a6] focus:border-transparent transition-all text-gray-900"
                 >
                   <option value="">{t('select_service')}</option>
@@ -246,7 +246,7 @@ export default function ContactSection() {
                 <textarea
                   id="message"
                   rows={5}
-                  {...register('message', { required: 'Message is required' })}
+                  {...register('message', { required: t('errors.message_required') })}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14b8a6] focus:border-transparent transition-all resize-none text-gray-900"
                   placeholder=""
                 />
@@ -264,7 +264,7 @@ export default function ContactSection() {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin" />
-                    Sending...
+                    {t('sending')}
                   </>
                 ) : (
                   <>

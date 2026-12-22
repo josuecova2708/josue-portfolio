@@ -59,7 +59,7 @@ export default function WhyMeSection() {
           className="text-center mb-16"
         >
           <div className="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-white text-sm font-semibold mb-4">
-            Benefits
+            {t('badge')}
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
             {t('title')}
