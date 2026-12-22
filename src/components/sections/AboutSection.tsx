@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Code2, GraduationCap, Briefcase, MapPin } from 'lucide-react';
 import Image from 'next/image';
 
@@ -36,7 +36,7 @@ export default function AboutSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left side - Image placeholder */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -63,10 +63,10 @@ export default function AboutSection() {
             {/* Decorative elements */}
             <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-[#f97316] rounded-full opacity-20 blur-2xl"></div>
             <div className="absolute -top-6 -left-6 w-32 h-32 bg-[#14b8a6] rounded-full opacity-20 blur-2xl"></div>
-          </motion.div>
+          </m.div>
 
           {/* Right side - Content */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -88,7 +88,7 @@ export default function AboutSection() {
             {/* Highlights grid */}
             <div className="grid grid-cols-2 gap-4 mb-8">
               {highlights.map((item, index) => (
-                <motion.div
+                <m.div
                   key={index}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -107,12 +107,12 @@ export default function AboutSection() {
                       {item.description}
                     </p>
                   </div>
-                </motion.div>
+                </m.div>
               ))}
             </div>
 
             {/* CTA */}
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.5 }}
@@ -124,8 +124,8 @@ export default function AboutSection() {
               >
                 {t('cta_button')}
               </a>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         </div>
       </div>
     </section>

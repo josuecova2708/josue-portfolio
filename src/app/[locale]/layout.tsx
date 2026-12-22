@@ -6,6 +6,7 @@ import { Inter } from 'next/font/google';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import LanguageModal from '@/components/LanguageModal';
+import MotionProvider from '@/components/MotionProvider';
 import type { Metadata } from 'next';
 import '../globals.css';
 
@@ -75,10 +76,12 @@ export default async function LocaleLayout({
     <html lang={locale} className={inter.variable}>
       <body className="antialiased">
         <NextIntlClientProvider messages={messages}>
-          <LanguageModal />
-          <Navbar />
-          {children}
-          <Footer />
+          <MotionProvider>
+            <LanguageModal />
+            <Navbar />
+            {children}
+            <Footer />
+          </MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

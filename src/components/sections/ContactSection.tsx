@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Loader2 } from 'lucide-react';
@@ -82,7 +82,7 @@ export default function ContactSection() {
     <section id="contact" className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -96,11 +96,11 @@ export default function ContactSection() {
             {t('subtitle')}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#14b8a6] to-[#0d9488] mx-auto rounded-full"></div>
-        </motion.div>
+        </m.div>
 
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Left side - Contact Info */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -114,7 +114,7 @@ export default function ContactSection() {
 
               <div className="space-y-6">
                 {contactInfo.map((item, index) => (
-                  <motion.div
+                  <m.div
                     key={index}
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
@@ -140,7 +140,7 @@ export default function ContactSection() {
                         <p className="text-white/90">{item.value}</p>
                       )}
                     </div>
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
 
@@ -151,10 +151,10 @@ export default function ContactSection() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Right side - Contact Form */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
@@ -286,7 +286,7 @@ export default function ContactSection() {
                 </div>
               )}
             </form>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

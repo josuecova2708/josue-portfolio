@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import {
   MessageSquare,
   FileText,
@@ -55,7 +55,7 @@ export default function ProcessSection() {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -69,7 +69,7 @@ export default function ProcessSection() {
             {t('subtitle')}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#14b8a6] to-[#0d9488] mx-auto rounded-full"></div>
-        </motion.div>
+        </m.div>
 
         {/* Timeline */}
         <div className="relative">
@@ -79,7 +79,7 @@ export default function ProcessSection() {
           {/* Steps */}
           <div className="space-y-12">
             {steps.map((step, index) => (
-              <motion.div
+              <m.div
                 key={index}
                 initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -128,13 +128,13 @@ export default function ProcessSection() {
 
                 {/* Spacer for alternating layout */}
                 <div className="flex-1 hidden md:block"></div>
-              </motion.div>
+              </m.div>
             ))}
           </div>
         </div>
 
         {/* Bottom CTA */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
@@ -150,7 +150,7 @@ export default function ProcessSection() {
           >
             {t('cta_button')}
           </a>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

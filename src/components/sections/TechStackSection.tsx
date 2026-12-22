@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 export default function TechStackSection() {
   const t = useTranslations('tech_stack');
@@ -53,7 +53,7 @@ export default function TechStackSection() {
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -67,12 +67,12 @@ export default function TechStackSection() {
             {t('subtitle')}
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#14b8a6] to-[#0d9488] mx-auto rounded-full"></div>
-        </motion.div>
+        </m.div>
 
         {/* Tech Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {technologies.map((tech, index) => (
-            <motion.div
+            <m.div
               key={tech.name}
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -101,12 +101,12 @@ export default function TechStackSection() {
                   style={{ backgroundColor: tech.color }}
                 ></div>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
         {/* Additional info */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
@@ -116,7 +116,7 @@ export default function TechStackSection() {
           <p className="text-gray-600 max-w-2xl mx-auto">
             {t('footer_text')}
           </p>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );
