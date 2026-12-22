@@ -47,7 +47,9 @@ body {
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
-/* Off-screen decorations and slide-in animations must not widen the page on mobile. */
+/* Safety net: off-screen decorations and slide-in animations must never widen the page.
+   Sections with horizontal slide-ins (About, Process, Contact) also clip themselves.
+   clip (not hidden) so no scroll container is created and anchor jumps can't scroll sideways. */
 main {
   overflow-x: clip;
 }
