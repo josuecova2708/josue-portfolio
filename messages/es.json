@@ -161,13 +161,18 @@
       "proj3": {
         "title": "Calculadora de Interés Vehicular",
         "description": "Calculadora de interés para un negocio de compra y venta de vehículos."
+      },
+      "proj4": {
+        "title": "Organizador de Mesas para Bodas",
+        "description": "Planificador de mesas que desarrollé para mi propia boda: arrastra invitados a las mesas, agrúpalos por colores y exporta un plano en PDF listo para imprimir. Incluye una demo pública."
       }
     },
     "open_live": "Abrir el sitio de {title}",
     "view_images": "Ver capturas de {title}",
     "prev": "Imagen anterior",
     "next": "Imagen siguiente",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "view_code": "Ver el código de {title}"
   },
   "blog": {
     "title": "Últimos Artículos",

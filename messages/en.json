@@ -161,13 +161,18 @@
       "proj3": {
         "title": "Vehicle Dealership Interest Calculator",
         "description": "Interest calculator tailored for a vehicle buying and selling business."
+      },
+      "proj4": {
+        "title": "Wedding Table Organizer",
+        "description": "Seating planner I built for my own wedding: drag guests onto tables, color-code groups and export a printable PDF floor plan. Includes a public demo."
       }
     },
     "open_live": "Open {title} live site",
     "view_images": "View {title} screenshots",
     "prev": "Previous image",
     "next": "Next image",
-    "close": "Close"
+    "close": "Close",
+    "view_code": "View {title} source code"
   },
   "blog": {
     "title": "Latest Articles",
