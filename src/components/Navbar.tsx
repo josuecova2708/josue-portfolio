@@ -1,12 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Menu, X } from 'lucide-react';
 import LanguageSwitcher from './LanguageSwitcher';
 
 export default function Navbar() {
   const t = useTranslations('nav');
+  const locale = useLocale();
+  // Locale-prefixed so the anchors also work from other pages (e.g. /privacy).
+  const home = `/${locale}`;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -20,10 +23,11 @@ export default function Navbar() {
   }, []);
 
   const navItems = [
-    { label: t('about'), href: '#about' },
-    { label: t('services'), href: '#services' },
-    { label: t('portfolio'), href: '#portfolio' },
-    { label: t('contact'), href: '#contact' },
+    { label: t('about'), href: `${home}#about` },
+    { label: t('services'), href: `${home}#services` },
+    { label: t('landing_pages'), href: `${home}#landing-pages` },
+    { label: t('portfolio'), href: `${home}#portfolio` },
+    { label: t('contact'), href: `${home}#contact` },
   ];
 
   return (
@@ -38,7 +42,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <a
-            href="#"
+            href={home}
             className="text-2xl font-bold bg-gradient-to-r from-[#14b8a6] to-[#0d9488] bg-clip-text text-transparent"
           >
             JC
@@ -64,7 +68,8 @@ export default function Navbar() {
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="text-gray-700 hover:text-[#14b8a6] transition-colors"
-              aria-label="Toggle menu"
+              aria-label={t('toggle_menu')}
+              aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? (
                 <X className="w-6 h-6" />
