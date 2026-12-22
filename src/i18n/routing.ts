@@ -6,6 +6,7 @@ export const routing = defineRouting({
   defaultLocale: 'en',
   pathnames: {
     '/': '/',
+    '/privacy': '/privacy',
   }
 });
 

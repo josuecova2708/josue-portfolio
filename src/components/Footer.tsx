@@ -1,16 +1,18 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '@/i18n/routing';
 import { Github, Linkedin, Mail, Phone } from 'lucide-react';
 
 export default function Footer() {
   const t = useTranslations('footer');
+  const locale = useLocale();
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { label: t('about'), href: '#about' },
-    { label: t('services'), href: '#services' },
-    { label: t('contact'), href: '#contact' },
+    { label: t('about'), href: `/${locale}#about` },
+    { label: t('services'), href: `/${locale}#services` },
+    { label: t('contact'), href: `/${locale}#contact` },
   ];
 
   const socialLinks = [
@@ -27,7 +29,7 @@ export default function Footer() {
       color: 'hover:text-gray-900',
     },
     {
-      name: 'Email',
+      name: t('email'),
       icon: Mail,
       href: 'mailto:josuecovarrubias8@gmail.com',
       color: 'hover:text-[#14b8a6]',
@@ -50,12 +52,8 @@ export default function Footer() {
               Josue Covarrubias
             </div>
             <p className="text-gray-400 mb-4">
-              Full-stack web developer building modern, scalable solutions for startups and businesses.
+              {t('tagline')}
             </p>
-            <div className="flex items-center gap-2 text-sm text-gray-400">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-              Available for new projects
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -105,12 +103,9 @@ export default function Footer() {
             {t('copyright').replace('2026', String(currentYear))}
           </p>
           <div className="flex gap-6 text-sm">
-            <a href="#" className="text-gray-400 hover:text-[#14b8a6] transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-gray-400 hover:text-[#14b8a6] transition-colors">
-              Terms of Service
-            </a>
+            <Link href="/privacy" className="text-gray-400 hover:text-[#14b8a6] transition-colors">
+              {t('privacy')}
+            </Link>
           </div>
         </div>
       </div>

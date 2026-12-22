@@ -1,5 +1,6 @@
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { SITE_URL } from '@/lib/site';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { Inter } from 'next/font/google';
@@ -16,42 +17,58 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-export const metadata: Metadata = {
-  title: 'Josue Covarrubias | Full-Stack Web Developer',
-  description: 'Full-stack web developer specializing in React, Next.js, and NestJS. Building modern, scalable web applications for startups and businesses.',
-  keywords: ['web developer', 'full-stack developer', 'React', 'Next.js', 'NestJS', 'TypeScript', 'web development', 'Bolivia'],
-  authors: [{ name: 'Josue Covarrubias' }],
-  creator: 'Josue Covarrubias',
-  icons: {
-    icon: '/favicon.svg',
-    apple: '/favicon.svg',
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    alternateLocale: ['es_ES'],
-    url: 'https://josuecovarrubias.com',
-    title: 'Josue Covarrubias | Full-Stack Web Developer',
-    description: 'Full-stack web developer specializing in React, Next.js, and NestJS. Building modern, scalable web applications.',
-    siteName: 'Josue Covarrubias Portfolio',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Josue Covarrubias | Full-Stack Web Developer',
-    description: 'Full-stack web developer specializing in React, Next.js, and NestJS',
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  const title = t('title');
+  const description = t('description');
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    keywords: ['web developer', 'full-stack developer', 'landing pages', 'React', 'Next.js', 'NestJS', 'TypeScript', 'AI-assisted development', 'Bolivia'],
+    authors: [{ name: 'Josue Covarrubias' }],
+    creator: 'Josue Covarrubias',
+    icons: {
+      icon: '/favicon.svg',
+      apple: '/favicon.svg',
+    },
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { en: '/en', es: '/es', 'x-default': '/' },
+    },
+    openGraph: {
+      type: 'website',
+      locale: locale === 'es' ? 'es_ES' : 'en_US',
+      alternateLocale: locale === 'es' ? ['en_US'] : ['es_ES'],
+      url: `/${locale}`,
+      title,
+      description,
+      siteName: t('site_name'),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+    },
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
     },
-  },
-};
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -69,6 +86,9 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+
+  // Enables static rendering of each locale.
+  setRequestLocale(locale);
 
   const messages = await getMessages();
 
