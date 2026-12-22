@@ -1,15 +1,45 @@
 {
+  "meta": {
+    "title": "Josue Covarrubias | Desarrollador Full-Stack y Landing Pages",
+    "description": "Desarrollador full-stack que construye landing pages enfocadas en conversión y aplicaciones web escalables con Next.js, React y NestJS, entregadas rápido con flujos de trabajo asistidos por IA.",
+    "site_name": "Portafolio de Josue Covarrubias"
+  },
   "hero": {
     "headline": "Transforma Tus Ideas En Soluciones Web Poderosas",
-    "subheadline": "Desarrollador web full-stack especializado en aplicaciones modernas y escalables para startups y negocios",
+    "subheadline": "Desarrollador full-stack que construye landing pages enfocadas en conversión y aplicaciones web escalables, entregadas rápido con flujos de trabajo asistidos por IA",
     "cta_primary": "Solicitar Cotización",
-    "cta_secondary": "Ver Mi Trabajo"
+    "cta_secondary": "Ver Mi Trabajo",
+    "badge": "Disponible para nuevos proyectos",
+    "stats": {
+      "landing_pages": "Landings publicadas",
+      "remote": "Año en remoto",
+      "lighthouse": "Lighthouse escritorio"
+    }
   },
   "about": {
     "title": "Sobre Mí",
     "description": "Hola, soy Josue Covarrubias, un desarrollador web con sede en Bolivia apasionado por crear soluciones web eficientes y modernas. Como estudiante de último semestre de Ingeniería de Sistemas con 1 año de experiencia profesional en desarrollo remoto para una empresa argentina, aporto tanto conocimiento académico como experiencia del mundo real a cada proyecto.",
-    "description_2": "Me especializo en el ecosistema React/Next.js y construyo desde landing pages elegantes hasta dashboards complejos y APIs. Ya sea que seas una startup buscando lanzar tu MVP o un negocio establecido necesitando modernizar tu presencia digital, entrego código limpio y mantenible que escala con tus necesidades.",
-    "cta_button": "Trabajemos Juntos"
+    "description_2": "Construyo landing pages enfocadas en conversión, entregadas en días con herramientas de IA como Claude Code y Lovable y conectadas a analítica y automatización, además de aplicaciones full-stack, dashboards y APIs con React, Next.js y NestJS. Ya sea que estés lanzando un MVP o modernizando tu presencia digital, entrego código limpio y mantenible que escala con tus necesidades.",
+    "cta_button": "Trabajemos Juntos",
+    "image_alt": "Josue Covarrubias, desarrollador full-stack",
+    "highlights": {
+      "education": {
+        "title": "Educación",
+        "description": "Ingeniería de Sistemas - Último Semestre"
+      },
+      "experience": {
+        "title": "Experiencia",
+        "description": "1+ Año de Desarrollo Remoto"
+      },
+      "location": {
+        "title": "Ubicación",
+        "description": "Bolivia - Disponible a Nivel Mundial"
+      },
+      "specialization": {
+        "title": "Especialización",
+        "description": "Apps Next.js y landing pages"
+      }
+    }
   },
   "services": {
     "title": "Servicios",
@@ -49,7 +79,8 @@
     "reliable": "Confiable y Profesional - Comunicación clara, entrega a tiempo",
     "flexible": "Zona Horaria Flexible - Disponible para colaboración internacional",
     "cta_text": "¿Listo para empezar tu proyecto con un socio confiable?",
-    "cta_button": "Hablemos"
+    "cta_button": "Hablemos",
+    "badge": "Beneficios"
   },
   "tech_stack": {
     "title": "Stack Tecnológico",
@@ -82,6 +113,38 @@
     "cta_text": "Simple, transparente y efectivo",
     "cta_button": "Iniciar Tu Proyecto"
   },
+  "landing_pages": {
+    "title": "Landing Pages",
+    "subtitle": "Landing Pages",
+    "intro": "Páginas enfocadas en conversión, construidas rápido con herramientas de IA y conectadas a tracking y automatización.",
+    "built_with": "Hecha con",
+    "live": "Ver en vivo",
+    "code": "Código",
+    "desktop_alt": "{title}: captura en escritorio",
+    "mobile_alt": "{title}: captura en móvil",
+    "projects": {
+      "quiet_ledger": {
+        "title": "Quiet Ledger",
+        "description": "Landing de captación de leads para un concepto de educación cripto. Construida en dos días.",
+        "chips": [
+          "Test A/B en servidor",
+          "GTM → GA4 + Meta Pixel",
+          "n8n → Sheets + email",
+          "LCP de 1.2s"
+        ]
+      },
+      "keel": {
+        "title": "Keel",
+        "description": "Landing de prueba gratuita para un concepto SaaS de riesgo de portafolios cripto.",
+        "chips": [
+          "Diseño editorial",
+          "Mockup del producto en HTML",
+          "Precios + FAQ",
+          "CTA fijo en móvil"
+        ]
+      }
+    }
+  },
   "portfolio": {
     "title": "Proyectos Destacados",
     "subtitle": "Trabajo Reciente",
@@ -99,7 +162,12 @@
         "title": "Calculadora de Interés Vehicular",
         "description": "Calculadora de interés para un negocio de compra y venta de vehículos."
       }
-    }
+    },
+    "open_live": "Abrir el sitio de {title}",
+    "view_images": "Ver capturas de {title}",
+    "prev": "Imagen anterior",
+    "next": "Imagen siguiente",
+    "close": "Cerrar"
   },
   "blog": {
     "title": "Últimos Artículos",
@@ -134,7 +202,20 @@
       "database": "Integración de Base de Datos",
       "support": "Soporte Técnico"
     },
-    "availability": "Disponible Lunes - Viernes, 9:00 AM - 6:00 PM (BOT)"
+    "availability": "Disponible Lunes - Viernes, 9:00 AM - 6:00 PM (BOT)",
+    "email_label": "Correo",
+    "location_label": "Ubicación",
+    "location_value": "Bolivia",
+    "sending": "Enviando...",
+    "name_placeholder": "Juan Pérez",
+    "email_placeholder": "juan@ejemplo.com",
+    "errors": {
+      "name_required": "El nombre es obligatorio",
+      "email_required": "El correo es obligatorio",
+      "email_invalid": "Correo electrónico no válido",
+      "service_required": "Selecciona un servicio",
+      "message_required": "El mensaje es obligatorio"
+    }
   },
   "footer": {
     "quick_links": "Enlaces Rápidos",
@@ -143,13 +224,42 @@
     "blog": "Blog",
     "contact": "Contacto",
     "social": "Sígueme",
-    "copyright": "© 2026 Josue Covarrubias. Todos los derechos reservados."
+    "copyright": "© 2026 Josue Covarrubias. Todos los derechos reservados.",
+    "tagline": "Desarrollador web full-stack que construye soluciones modernas y escalables y landing pages enfocadas en conversión.",
+    "privacy": "Política de Privacidad",
+    "email": "Correo"
   },
   "nav": {
     "about": "Sobre Mí",
     "services": "Servicios",
+    "landing_pages": "Landing Pages",
     "portfolio": "Portafolio",
     "blog": "Blog",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "toggle_menu": "Abrir o cerrar menú",
+    "switch_language": "Cambiar idioma"
+  },
+  "privacy": {
+    "title": "Política de Privacidad",
+    "updated": "Última actualización: diciembre de 2026",
+    "back": "Volver al inicio",
+    "sections": [
+      {
+        "heading": "Qué datos recopilo",
+        "body": "Este sitio solo recopila lo que envías mediante el formulario de contacto: tu nombre, correo, teléfono opcional, el servicio que te interesa y tu mensaje."
+      },
+      {
+        "heading": "Cómo se usan",
+        "body": "Tu mensaje llega a mi bandeja de entrada a través de Resend, un servicio de envío de correos, y se usa solo para responder tu consulta. No se vende, no se comparte con fines de marketing ni se agrega a ninguna lista de correo."
+      },
+      {
+        "heading": "Cookies y almacenamiento",
+        "body": "El sitio recuerda tu idioma con una cookie (NEXT_LOCALE) y el almacenamiento local de tu navegador. No usa analítica ni rastreadores publicitarios. Como cualquier sitio web, el servidor puede guardar registros técnicos estándar (como dirección IP y navegador) por seguridad y para resolver problemas."
+      },
+      {
+        "heading": "Tus opciones",
+        "body": "Puedes pedirme ver o eliminar cualquier mensaje que hayas enviado escribiendo a josuecovarrubias8@gmail.com."
+      }
+    ]
   }
 }

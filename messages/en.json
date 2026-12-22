@@ -1,15 +1,45 @@
 {
+  "meta": {
+    "title": "Josue Covarrubias | Full-Stack Developer & Landing Pages",
+    "description": "Full-stack developer building conversion-focused landing pages and scalable web apps with Next.js, React and NestJS, shipped fast with AI-assisted workflows.",
+    "site_name": "Josue Covarrubias Portfolio"
+  },
   "hero": {
     "headline": "Transform Your Ideas Into Powerful Web Solutions",
-    "subheadline": "Full-stack web developer specializing in modern, scalable applications for startups and businesses",
+    "subheadline": "Full-stack developer building conversion-focused landing pages and scalable web apps, shipped fast with AI-assisted workflows",
     "cta_primary": "Request a Quote",
-    "cta_secondary": "View My Work"
+    "cta_secondary": "View My Work",
+    "badge": "Available for new projects",
+    "stats": {
+      "landing_pages": "Landing pages shipped",
+      "remote": "Year remote",
+      "lighthouse": "Lighthouse desktop"
+    }
   },
   "about": {
     "title": "About Me",
     "description": "Hi, I'm Josue Covarrubias, a web developer based in Bolivia with a passion for creating efficient, modern web solutions. As a final-semester Systems Engineering student with 1 year of professional remote development experience for an Argentine company, I bring both academic knowledge and real-world expertise to every project.",
-    "description_2": "I specialize in the React/Next.js ecosystem and build everything from sleek landing pages to complex dashboards and APIs. Whether you're a startup looking to launch your MVP or an established business needing to modernize your digital presence, I deliver clean, maintainable code that scales with your needs.",
-    "cta_button": "Let's Work Together"
+    "description_2": "I build conversion-focused landing pages, shipped in days with AI tools like Claude Code and Lovable and wired to analytics and automation, alongside full-stack apps, dashboards and APIs with React, Next.js and NestJS. Whether you're launching an MVP or modernizing your digital presence, I deliver clean, maintainable code that scales with your needs.",
+    "cta_button": "Let's Work Together",
+    "image_alt": "Josue Covarrubias, full-stack developer",
+    "highlights": {
+      "education": {
+        "title": "Education",
+        "description": "Systems Engineering - Final Semester"
+      },
+      "experience": {
+        "title": "Experience",
+        "description": "1+ Year Remote Development"
+      },
+      "location": {
+        "title": "Location",
+        "description": "Bolivia - Available Worldwide"
+      },
+      "specialization": {
+        "title": "Specialization",
+        "description": "Next.js apps & landing pages"
+      }
+    }
   },
   "services": {
     "title": "Services",
@@ -49,7 +79,8 @@
     "reliable": "Reliable & Professional - Clear communication, on-time delivery",
     "flexible": "Flexible Timezone - Available for international collaboration",
     "cta_text": "Ready to start your project with a reliable partner?",
-    "cta_button": "Let's Talk"
+    "cta_button": "Let's Talk",
+    "badge": "Benefits"
   },
   "tech_stack": {
     "title": "Tech Stack",
@@ -82,6 +113,38 @@
     "cta_text": "Simple, transparent, and effective",
     "cta_button": "Start Your Project"
   },
+  "landing_pages": {
+    "title": "Landing Pages",
+    "subtitle": "Landing Pages",
+    "intro": "Conversion-focused pages built fast with AI tools, wired to tracking and automation.",
+    "built_with": "Built with",
+    "live": "Live",
+    "code": "Code",
+    "desktop_alt": "{title}: desktop screenshot",
+    "mobile_alt": "{title}: mobile screenshot",
+    "projects": {
+      "quiet_ledger": {
+        "title": "Quiet Ledger",
+        "description": "Lead-capture landing for a crypto-education concept. Built in two days.",
+        "chips": [
+          "Server-side A/B test",
+          "GTM → GA4 + Meta Pixel",
+          "n8n → Sheets + email",
+          "1.2s LCP"
+        ]
+      },
+      "keel": {
+        "title": "Keel",
+        "description": "Free-trial landing for a crypto portfolio risk SaaS concept.",
+        "chips": [
+          "Editorial design",
+          "HTML product mockup",
+          "Pricing + FAQ",
+          "Sticky mobile CTA"
+        ]
+      }
+    }
+  },
   "portfolio": {
     "title": "Featured Projects",
     "subtitle": "Recent Work",
@@ -99,7 +162,12 @@
         "title": "Vehicle Dealership Interest Calculator",
         "description": "Interest calculator tailored for a vehicle buying and selling business."
       }
-    }
+    },
+    "open_live": "Open {title} live site",
+    "view_images": "View {title} screenshots",
+    "prev": "Previous image",
+    "next": "Next image",
+    "close": "Close"
   },
   "blog": {
     "title": "Latest Articles",
@@ -134,7 +202,20 @@
       "database": "Database Integration",
       "support": "Technical Support"
     },
-    "availability": "Available Monday - Friday, 9:00 AM - 6:00 PM (BOT)"
+    "availability": "Available Monday - Friday, 9:00 AM - 6:00 PM (BOT)",
+    "email_label": "Email",
+    "location_label": "Location",
+    "location_value": "Bolivia",
+    "sending": "Sending...",
+    "name_placeholder": "John Doe",
+    "email_placeholder": "john@example.com",
+    "errors": {
+      "name_required": "Name is required",
+      "email_required": "Email is required",
+      "email_invalid": "Invalid email address",
+      "service_required": "Please select a service",
+      "message_required": "Message is required"
+    }
   },
   "footer": {
     "quick_links": "Quick Links",
@@ -143,13 +224,42 @@
     "blog": "Blog",
     "contact": "Contact",
     "social": "Follow Me",
-    "copyright": "© 2026 Josue Covarrubias. All rights reserved."
+    "copyright": "© 2026 Josue Covarrubias. All rights reserved.",
+    "tagline": "Full-stack web developer building modern, scalable solutions and conversion-focused landing pages.",
+    "privacy": "Privacy Policy",
+    "email": "Email"
   },
   "nav": {
     "about": "About",
     "services": "Services",
+    "landing_pages": "Landing Pages",
     "portfolio": "Portfolio",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "toggle_menu": "Toggle menu",
+    "switch_language": "Switch language"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "updated": "Last updated: December 2026",
+    "back": "Back to home",
+    "sections": [
+      {
+        "heading": "What I collect",
+        "body": "This site only collects what you send through the contact form: your name, email, optional phone number, the service you are interested in and your message."
+      },
+      {
+        "heading": "How it is used",
+        "body": "Your message is delivered to my inbox through Resend, an email delivery service, and used only to reply to your inquiry. It is not sold, shared for marketing or added to any mailing list."
+      },
+      {
+        "heading": "Cookies and storage",
+        "body": "The site remembers your language choice with one cookie (NEXT_LOCALE) and your browser’s local storage. It does not use analytics or advertising trackers. Like any website, the server may keep standard technical logs (such as IP address and browser) for security and troubleshooting."
+      },
+      {
+        "heading": "Your choices",
+        "body": "You can ask me to see or delete any message you sent by emailing josuecovarrubias8@gmail.com."
+      }
+    ]
   }
 }
